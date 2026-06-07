@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loups-Garous REMIX - Wiki & Outils de Jeu</title>
+  <meta name="description" content="Découvrez Loups-Garous REMIX, une version revisitée et enrichie du jeu de société culte. Explorez 42 rôles uniques et utilisez notre outil d'équilibrage de partie.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo-area" onclick="navigateTo('accueil'); return false;">
+        <span class="logo-icon">🐺</span>
+        <span class="logo-text">REMIX</span>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#accueil" id="nav-accueil" onclick="navigateTo('accueil'); return false;" class="active">Accueil</a></li>
+          <li><a href="#histoire" id="nav-histoire" onclick="navigateTo('histoire'); return false;">Histoire & Création</a></li>
+          <li><a href="#regles" id="nav-regles" onclick="navigateTo('regles'); return false;">Règles du jeu</a></li>
+          <li><a href="#roles" id="nav-roles" onclick="navigateTo('roles'); return false;">Rôles</a></li>
+          <li><a href="#simulateur" id="nav-simulateur" onclick="navigateTo('simulateur'); return false;">Simulateur</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-toggle" aria-label="Ouvrir le menu" onclick="toggleMobileMenu(true)">
+        <div class="hamburger-bar"></div>
+        <div class="hamburger-bar"></div>
+        <div class="hamburger-bar"></div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer Navigation -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" onclick="toggleMobileMenu(false)"></div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">Menu</div>
+      <button class="drawer-close" aria-label="Fermer le menu" onclick="toggleMobileMenu(false)">
+        <!-- Custom Close using DOS_CARTE background via CSS, or simple X -->
+        <span class="close-icon">&times;</span>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <ul>
+        <li><a href="#accueil" onclick="navigateTo('accueil'); toggleMobileMenu(false); return false;">Accueil</a></li>
+        <li><a href="#histoire" onclick="navigateTo('histoire'); toggleMobileMenu(false); return false;">Histoire & Création</a></li>
+        <li><a href="#regles" onclick="navigateTo('regles'); toggleMobileMenu(false); return false;">Règles du jeu</a></li>
+        <li><a href="#roles" onclick="navigateTo('roles'); toggleMobileMenu(false); return false;">Rôles</a></li>
+        <li><a href="#simulateur" onclick="navigateTo('simulateur'); toggleMobileMenu(false); return false;">Simulateur de Partie</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content Areas -->
+  <main class="main-content">
+
+    <!-- SECTION: ACCUEIL -->
+    <section id="section-accueil" class="content-section active">
+      <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">Loups-Garous<br><span class="hero-subtitle">REMIX</span></h1>
+          <p class="hero-tagline">Par Océane Langlet</p>
+          <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="navigateTo('roles')">Explorer les Rôles</button>
+            <button class="btn btn-secondary" onclick="navigateTo('simulateur')">Créer une Partie</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="section-container card-container-intro">
+        <div class="welcome-card">
+          <h2 class="welcome-title">Bienvenue au Village</h2>
+          <p class="welcome-text">
+            L'intégralité de ce site et toutes les informations associées ont été mises en ligne par l'auteur du jeu de cartes <strong>Loups-Garous REMIX</strong>, un projet hautement soutenu par sa classe. Si tu as scanné ce QR code, c'est que tu t'apprêtes à vivre une partie de loups accompagné par le meilleur maître du jeu de cette planète ! 😉
+          </p>
+          <p class="welcome-text highlight-text">
+            Je sais, je sais... Je me lance des fleurs...
+          </p>
+          <p class="welcome-text">
+            N'hésite pas à consulter le Wiki pour trouver ton rôle. Il contient des conseils sur son utilisation et son fonctionnement, car les courtes descriptions écrites sur les cartes physiques ne sont parfois pas suffisantes. Et au pire du pire, si même avec ça tu n'y comprends rien, demande-moi ! (Forcément, je connais toutes les cartes que j'ai créées...)
+          </p>
+          <div class="alert-box">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+              <strong>Note importante :</strong> Les cartes n'ont pas forcément les mêmes règles que celles imposées dans le jeu de base ou ses extensions ! Ce site est un petit projet qui a son utilité à prouver !
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: HISTOIRE & CREATION -->
+    <section id="section-histoire" class="content-section">
+      <div class="section-container">
+        <h2 class="section-title">Histoire &amp; Création</h2>
+        
+        <div class="history-grid">
+          <!-- Text and Image blocks -->
+          <div class="history-card text-block">
+            <h3>Les Origines</h3>
+            <p>
+              <em>Les Loups-garous de Thiercelieux</em> est un jeu de société à rôle caché, créé en 2001 par les Français Philippe des Pallières et Hervé Marly. Il oppose deux équipes : les villageois et les loups-garous. La nuit, les loups-garous doivent éliminer tous les villageois et ne pas se faire démasquer. Le jour, pendant le vote, les villageois doivent identifier et éliminer les loups-garous. Ce jeu est inspiré du jeu <em>Werewolf</em> (aussi connu sous le nom de <em>Mafia</em>, <em>Polar Bear</em>, <em>Are You A Werewolf ?</em>...), créé en 1986.
+            </p>
+            <p>
+              Le village de Thiercelieux semble en apparence normal, mais chaque nuit, certains villageois se transforment en loups-garous pour dévorer d'autres villageois. Chaque matin venu, les villageois découvrent une personne qui manque à l'appel et se réunissent pour tenter de démasquer les loups-garous se cachant parmi eux. Le matériel de jeu est formé uniquement de cartes représentant chacune une identité au recto et une illustration identique pour toutes les cartes au verso.
+            </p>
+          </div>
+
+          <div class="history-card image-block">
+            <img src="assets/jeux_1.webp" alt="Premier jeu de cartes Loups-Garous REMIX fait main" class="img-responsive rounded shadow zoomable-image">
+            <div class="image-caption">Le premier jeu de cartes fait main, imprimé sur papier photo. [Jeux_1]</div>
+          </div>
+
+          <div class="history-card text-block">
+            <h3>La Genèse du projet REMIX</h3>
+            <p>
+              <strong>Loups-Garous REMIX</strong> est une version inspirée de ce jeu, créée par Océane Langlet. Le premier jeu de cartes fait main est né de l'envie d'obtenir le jeu sans pouvoir l'acheter immédiatement. Initialement, elle a simplement imprimé le design original des cartes avec la description des rôles pour aider sa famille à mieux comprendre les mécaniques du jeu.
+            </p>
+            <p>
+              Plus tard, l'idée de créer un jeu de cartes avec ses propres illustrations a vu le jour. C'est à partir de là qu'elle a décidé de concevoir toutes les cartes en les dessinant entièrement sur son téléphone à l'aide de l'application <strong>IbisPaint X</strong>. Une fois les cartes du jeu de base réalisées, elle a créé des cartes inédites ou inspirées des extensions existantes.
+            </p>
+            <p>
+              Le dessin des cartes a duré moins d'un mois, et l'assemblage (l'imprimerie, le collage recto-verso et la plastification manuelle) a duré un jour entier. Malheureusement, les cartes faites à la main sans machine s'abîmaient rapidement et devenaient reconnaissables de dos. Il fallait en fabriquer de nouvelles...
+            </p>
+          </div>
+
+          <div class="history-card image-block">
+            <img src="assets/jeux_2.webp" alt="Deuxième édition du jeu de cartes sur papier aquarelle" class="img-responsive rounded shadow zoomable-image">
+            <div class="image-caption">La deuxième édition, robuste mais aux couleurs plus ternes. [Jeux_2]</div>
+          </div>
+
+          <div class="history-card text-block">
+            <h3>L'évolution des éditions</h3>
+            <p>
+              Pour la nouvelle version, Océane a ajouté énormément de rôles encore plus créatifs les uns que les autres et a investi dans une plastifieuse thermique. Malgré ces meilleurs moyens techniques, il lui a fallu à nouveau une journée entière de travail en raison du nombre considérable de cartes créées.
+            </p>
+            <p>
+              Quelles sont les réelles différences techniques entre toutes ces versions ?
+            </p>
+            <ul>
+              <li><strong>Le premier jeu :</strong> Non plastifié, imprimé sur papier photo avec collage recto-verso. Fragile, le dos se décollait et se rayait facilement. Les dos présentaient des variations de teintes d'une feuille à l'autre.</li>
+              <li><strong>Le second jeu :</strong> Utilisation de papier aquarelle épais. Plus résistant, mais le papier absorbait l'encre, rendant les couleurs ternes malgré une saturation numérique accrue. Plastifié manuellement avec du plastique pour protège-cahier (induisant des plis), et bords coloriés en noir.</li>
+              <li><strong>Le dernier jeu (actuel) :</strong> Retour au papier photo pour des couleurs très vibrantes. Plastification à l'aide d'une machine thermique pour une solidité optimale. Les bords ont été coloriés avec soin d'un bleu très foncé pour se fondre dans le design. L'impression offre également un contraste et une lisibilité accrus des textes.</li>
+            </ul>
+          </div>
+
+          <div class="history-card image-block">
+            <img src="assets/jeux_3.webp" alt="Troisième édition du jeu Loups-Garous REMIX plastifiée" class="img-responsive rounded shadow zoomable-image">
+            <div class="image-caption">La version finale actuelle, vibrante et plastifiée thermiquement. [Jeux_3]</div>
+          </div>
+          
+          <div class="history-card full-width">
+            <h3 class="comparison-title">Comparaison Globale des Cartes</h3>
+            <img src="assets/comparaison_cartes.webp" alt="Comparaison des trois générations de cartes" class="img-responsive rounded shadow comparison-image zoomable-image">
+            <div class="image-caption">Différence de rendu et de lisibilité entre les trois générations de cartes. [Comparaison_Cartes]</div>
+            
+            <div class="easter-egg-box">
+              <div class="easter-egg-title">🕵️‍♂️ Un petit jeu ?</div>
+              <p>
+                Des fautes d'orthographe se sont glissées sur les cartes physiques lors de leur conception. Au lieu de m'en lamenter, je trouve ça amusant : essayez de les trouver en jouant !
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: REGLES DU JEU -->
+    <section id="section-regles" class="content-section">
+      <div class="section-container rules-container">
+        <h2 class="section-title">Règles du Jeu</h2>
+        
+        <div class="rules-intro-card">
+          <p>
+            Le Loup-Garou est un jeu de déduction, de bluff et de stratégie qui oppose deux camps principaux aux objectifs diamétralement opposés. D'un côté, les <strong>villageois</strong> cherchent à identifier et éliminer les menaces cachées dans le village. De l'autre, les <strong>loups-garous</strong> infiltrés tentent de dévorer les habitants la nuit tout en se faisant passer pour d'honnêtes citoyens le jour.
+          </p>
+        </div>
+
+        <div class="rules-flow">
+          <div class="rule-step">
+            <div class="rule-icon">🌙</div>
+            <h3>La Nuit</h3>
+            <p>
+              Le village s'endort. Tous les joueurs ferment les yeux. Le meneur de jeu appelle successivement les différents rôles spéciaux en secret. C'est à ce moment que les loups-garous se réveillent en silence pour désigner une victime à éliminer. Les rôles à pouvoirs (Voyante, Sorcière, Garde...) réalisent également leurs actions secrètes.
+            </p>
+          </div>
+
+          <div class="rule-step">
+            <div class="rule-icon">☀️</div>
+            <h3>Le Jour</h3>
+            <p>
+              Le village se réveille. Le meneur annonce la ou les victimes de la nuit, qui sont éliminées et révèlent leur identité (sauf effet spécial). Tous les survivants débattent librement. C'est le moment d'analyser les comportements, de repérer les mensonges et de partager les indices de la nuit.
+            </p>
+          </div>
+
+          <div class="rule-step">
+            <div class="rule-icon">⚖️</div>
+            <h3>Le Vote</h3>
+            <p>
+              À l'issue de la journée, le village organise un vote solennel. Le joueur réunissant le plus grand nombre de voix contre lui est éliminé et sa carte est révélée. En cas d'égalité, le Maire tranche la décision. La nuit suivante commence alors.
+            </p>
+          </div>
+        </div>
+
+        <div class="rules-key-points">
+          <div class="key-point-card">
+            <h4>🗣️ Communication &amp; Psychologie</h4>
+            <p>
+              L'essence du jeu repose sur l'interaction sociale. Convaincre, bluffer et déduire sont vos armes majeures. Les informations étant souvent partielles ou truquées, analysez chaque parole, regard et vote.
+            </p>
+          </div>
+
+          <div class="key-point-card">
+            <h4>⚖️ L'Équilibre de la Partie</h4>
+            <p>
+              Un bon équilibre garantit le fun. Le nombre de loups par rapport aux villageois, la présence de rôles protecteurs ou d'informations, et le rythme des éliminations sont décisifs. Notre simulateur vous permet de tester cet équilibre.
+            </p>
+          </div>
+
+          <div class="key-point-card">
+            <h4>🎙️ Le Rôle du Meneur</h4>
+            <p>
+              Le Maître du Jeu (MJ) est le chef d'orchestre. Neutre et impartial, il applique les règles avec rigueur, anime les nuits, organise les votes de jour et instaure une ambiance mystérieuse propice au jeu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: ROLES (WIKI INTERACTIF) -->
+    <section id="section-roles" class="content-section">
+      <div class="section-container">
+        <h2 class="section-title">Les Rôles de la Version REMIX</h2>
+        <p class="section-intro">Explorez les 42 rôles disponibles. Cliquez sur une carte pour ouvrir sa fiche détaillée, découvrir comment la jouer et obtenir des conseils de stratégie.</p>
+        
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterRoles('all')">Tous (42)</button>
+          <button class="tab-btn" onclick="filterRoles('base')">Jeu de Base</button>
+          <button class="tab-btn" onclick="filterRoles('extension')">Extensions</button>
+          <button class="tab-btn" onclick="filterRoles('wolfy')">Inspirés de Wolfy</button>
+          <button class="tab-btn" onclick="filterRoles('invente')">Créations Inédites</button>
+        </div>
+
+        <!-- Roles Grid -->
+        <div class="roles-grid" id="roles-grid-container">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SIMULATEUR DE COMPOSITION -->
+    <section id="section-simulateur" class="content-section">
+      <div class="section-container">
+        <h2 class="section-title">Simulateur &amp; Équilibreur de Deck</h2>
+        <p class="section-intro">Composez votre jeu de cartes réel pour la partie et analysez son équilibre. Indiquez le nombre de joueurs pour générer automatiquement une composition optimale !</p>
+        
+        <div class="simulator-layout">
+          <!-- Left side: Builder controls -->
+          <div class="simulator-builder">
+            <div class="sim-header-actions">
+              <h3>Sélection des cartes</h3>
+              <div class="sim-buttons-bar">
+                <button class="btn-sm btn-outline" onclick="resetSimulator()">Réinitialiser</button>
+                <button class="btn-sm btn-primary" onclick="openAutoGeneratorModal()">Générer automatiquement</button>
+              </div>
+            </div>
+            
+            <div class="sim-category-list">
+              <!-- Dynamically populated categories of roles with +/- controls -->
+              <div class="sim-category" id="sim-cat-base">
+                <h4>Jeu de Base</h4>
+                <div class="sim-items-grid" id="sim-items-base"></div>
+              </div>
+              <div class="sim-category" id="sim-cat-extension">
+                <h4>Extensions</h4>
+                <div class="sim-items-grid" id="sim-items-extension"></div>
+              </div>
+              <div class="sim-category" id="sim-cat-wolfy">
+                <h4>Inspirés de Wolfy</h4>
+                <div class="sim-items-grid" id="sim-items-wolfy"></div>
+              </div>
+              <div class="sim-category" id="sim-cat-invente">
+                <h4>Créations Inédites</h4>
+                <div class="sim-items-grid" id="sim-items-invente"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right side: Analysis panel -->
+          <div class="simulator-analysis">
+            <div class="analysis-sticky-card">
+              <h3>Analyse de l'Équilibre</h3>
+              
+              <div class="stat-main-number">
+                <span id="deck-total-count">0</span>
+                <span class="stat-label">Cartes sélectionnées</span>
+              </div>
+              
+              <!-- Charts / Bars -->
+              <div class="balance-bars">
+                <div class="balance-bar-container">
+                  <div class="bar-labels">
+                    <span class="bar-name">Villageois 🟢</span>
+                    <span class="bar-value" id="count-village">0 (0%)</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill fill-village" id="fill-village" style="width: 0%"></div>
+                  </div>
+                </div>
+                
+                <div class="balance-bar-container">
+                  <div class="bar-labels">
+                    <span class="bar-name">Loups-garous 🔴</span>
+                    <span class="bar-value" id="count-loup">0 (0%)</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill fill-loup" id="fill-loup" style="width: 0%"></div>
+                  </div>
+                </div>
+                
+                <div class="balance-bar-container">
+                  <div class="bar-labels">
+                    <span class="bar-name">Neutres / Solitaires 🪙</span>
+                    <span class="bar-value" id="count-neutre">0 (0%)</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill fill-neutre" id="fill-neutre" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Balance status box -->
+              <div class="balance-status-card" id="balance-status-box">
+                <div class="status-title" id="balance-status-title">Deck vide</div>
+                <div class="status-desc" id="balance-status-desc">Ajoutez des cartes pour commencer l'analyse d'équilibre.</div>
+              </div>
+              
+              <!-- Active deck preview list -->
+              <div class="active-deck-list-container">
+                <h4>Composition actuelle</h4>
+                <div class="active-deck-tags" id="active-deck-tags-list">
+                  <p class="empty-deck-msg">Aucune carte sélectionnée.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Forest Silhouette Footer (Firewatch Style) -->
+  <footer class="main-footer">
+    <div class="forest-silhouette">
+      <!-- SVG of trees layers -->
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,150 L20,135 L40,140 L60,120 L80,135 L100,125 L120,150 L140,130 L160,145 L180,120 L200,135 L220,110 L240,140 L260,125 L280,145 L300,120 L320,135 L340,115 L360,130 L380,110 L400,135 L420,120 L440,145 L460,125 L480,135 L500,110 L520,130 L540,115 L560,140 L580,125 L600,145 L620,120 L640,135 L660,115 L680,130 L700,110 L720,135 L740,120 L760,145 L780,125 L800,135 L820,110 L840,130 L860,115 L880,140 L900,125 L920,145 L940,120 L960,135 L980,115 L1000,130 L1020,110 L1040,135 L1060,120 L1080,145 L1100,125 L1120,135 L1140,110 L1160,130 L1180,115 L1200,140 L1220,125 L1240,145 L1260,120 L1280,135 L1300,115 L1320,130 L1340,110 L1360,135 L1380,120 L1400,145 L1420,125 L1440,150 L1440,200 L0,200 Z" class="forest-layer-3"></path>
+        <path d="M0,170 L30,155 L60,162 L90,145 L120,158 L150,150 L180,170 L210,153 L240,165 L270,145 L300,158 L330,138 L360,162 L390,150 L420,168 L450,148 L480,158 L510,138 L540,155 L570,142 L600,165 L630,152 L660,168 L690,148 L720,158 L750,138 L780,155 L810,142 L840,165 L870,152 L900,168 L930,148 L960,158 L990,138 L1020,155 L1050,142 L1080,165 L1110,152 L1140,168 L1170,148 L1200,158 L1230,138 L1260,155 L1290,142 L1320,165 L1350,152 L1380,168 L1410,148 L1440,170 L1440,200 L0,200 Z" class="forest-layer-2"></path>
+        <path d="M0,185 L50,175 L100,182 L150,170 L200,180 L250,172 L300,188 L350,175 L400,185 L450,170 L500,182 L550,168 L600,185 L650,175 L700,185 L750,170 L800,182 L850,168 L900,185 L950,175 L1000,185 L1050,170 L1100,182 L1150,168 L1200,185 L1250,175 L1300,185 L1350,170 L1400,182 L1450,185 L1450,200 L0,200 Z" class="forest-layer-1"></path>
+      </svg>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-container">
+        <p>&copy; 2026 Loups-Garous REMIX. Créé et dessiné par Océane Langlet.</p>
+        <p class="footer-credits">Site conçu avec passion et optimisé pour le Maître du Jeu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL (ROLE SHEET WITH 3D CARD FLIP) -->
+  <div class="modal-overlay" id="role-modal" onclick="closeRoleModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeRoleModal()">&times;</button>
+      
+      <div class="modal-grid">
+        <!-- Card column (3D flip container) -->
+        <div class="modal-card-col">
+          <div class="card-flip-container" onclick="flipModalCard()">
+            <div class="card-flip-inner" id="modal-card-inner">
+              <!-- Card Front -->
+              <div class="card-flip-front">
+                <img id="modal-card-img-front" src="assets/villageois.webp" alt="Devant de la carte">
+              </div>
+              <!-- Card Back -->
+              <div class="card-flip-back">
+                <img id="modal-card-img-back" src="assets/dos_carte.webp" alt="Dos de la carte">
+              </div>
+            </div>
+          </div>
+          <div class="flip-instruction">👉 Cliquez sur la carte pour la retourner</div>
+        </div>
+        
+        <!-- Info column -->
+        <div class="modal-info-col">
+          <div class="modal-role-header">
+            <h2 id="modal-role-name">Nom du Rôle</h2>
+            <div class="modal-role-meta">
+              <span class="badge" id="modal-role-team">Équipe</span>
+              <span class="badge badge-secondary" id="modal-role-category">Catégorie</span>
+            </div>
+          </div>
+
+          <div class="modal-wiki-link-container" id="modal-wiki-link-box">
+            <a id="modal-wiki-link" href="#" target="_blank" rel="noopener" class="wiki-link">
+              🔗 Fiche Wiki Fandom
+            </a>
+          </div>
+
+          <div class="role-desc-section">
+            <h4 class="section-sub-title">Texte sur la carte</h4>
+            <blockquote id="modal-card-text" class="card-quote">« Texte descriptif de la carte physique »</blockquote>
+          </div>
+
+          <div class="role-desc-section">
+            <h4 class="section-sub-title">Comment elle se joue</h4>
+            <p id="modal-gameplay" class="role-details-text">Explication du fonctionnement dans la partie...</p>
+          </div>
+
+          <div class="role-desc-section highlight-section">
+            <h4 class="section-sub-title">Astuce de l'auteur</h4>
+            <p id="modal-tip" class="role-details-text">Conseil stratégique pour ce rôle...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO-GENERATOR MODAL -->
+  <div class="modal-overlay" id="generator-modal" onclick="closeGeneratorModal()">
+    <div class="generator-modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeGeneratorModal()">&times;</button>
+      <h3>Générateur Automatique de Deck</h3>
+      <p class="gen-intro">Sélectionnez le nombre de joueurs (sans compter le Meneur de Jeu) et le style de partie souhaité.</p>
+      
+      <div class="gen-form-group">
+        <label for="gen-player-count">Nombre de joueurs :</label>
+        <div class="number-input-container">
+          <button class="num-btn" onclick="adjustGeneratorPlayers(-1)">-</button>
+          <input type="number" id="gen-player-count" value="10" min="6" max="30">
+          <button class="num-btn" onclick="adjustGeneratorPlayers(1)">+</button>
+        </div>
+      </div>
+      
+      <div class="gen-form-group">
+        <label for="gen-style">Style de jeu :</label>
+        <select id="gen-style">
+          <option value="classic">Classique (Jeu de base + extensions simples)</option>
+          <option value="balanced">Équilibré (Mélange de tous les styles, recommandé)</option>
+          <option value="wolfy">Wolfy Style (Cartes inspirées de Wolfy)</option>
+          <option value="crazy">Chaos &amp; Inédit (Forte proportion de cartes créées)</option>
+        </select>
+      </div>
+      
+      <button class="btn btn-primary btn-block" onclick="generateAndApplyDeck()">Générer et Remplacer le Deck</button>
+    </div>
+  </div>
+
+  <!-- Image zoom utility modal -->
+  <div class="modal-overlay" id="zoom-modal" onclick="closeZoomModal()">
+    <div class="zoom-modal-content" onclick="event.stopPropagation()">
+      <img id="zoom-modal-img" src="" alt="Zoom Image">
+      <button class="zoom-close" onclick="closeZoomModal()">&times;</button>
+    </div>
+  </div>
+
+  <!-- JavaScript files -->
+  <script src="js/roles-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
